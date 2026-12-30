@@ -6,11 +6,9 @@ LAST_LEVEL = 5
 
 
 def make_level(level):
-    # start with solid wall, then dig rooms out of it
     grid = [["#"] * WIDTH for _ in range(HEIGHT)]
     centres = []
 
-    # one room in each section so they are spread across the map
     for section in range(4):
         w = random.randint(4, 7)
         h = random.randint(3, 6)
@@ -23,7 +21,6 @@ def make_level(level):
 
         centres.append((left + w // 2, top + h // 2))
 
-    # join each room to the next one with an L shaped corridor
     for i in range(len(centres) - 1):
         x1, y1 = centres[i]
         x2, y2 = centres[i + 1]
@@ -44,7 +41,7 @@ def make_level(level):
 
     enemies = {}
     for _ in range(level + 1):
-        enemies[free.pop()] = 3 + level  # position: health
+        enemies[free.pop()] = 3 + level
 
     gold = [free.pop() for _ in range(5)]
     potions = [free.pop()]
@@ -84,7 +81,6 @@ def move_enemies(grid, player, enemies):
         if distance == 1:
             damage += random.randint(1, 3)
         elif distance <= 6:
-            # try to step towards the player, sideways first
             options = []
             if px != x:
                 options.append((x + (1 if px > x else -1), y))
